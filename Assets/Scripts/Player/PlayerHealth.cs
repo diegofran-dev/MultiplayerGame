@@ -65,6 +65,18 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
             movement.ApplyKnockback(direction, force);
     }
 
+    public void Heal(int amount)
+    {
+        if (!IsServer)
+            return;
+
+        currentHealth.Value = Mathf.Clamp(
+            currentHealth.Value + amount,
+            0,
+            maxHealth
+        );
+    }
+
     private void Die()
     {
         movement.enabled = false;

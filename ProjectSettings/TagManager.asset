@@ -42,5 +42,17 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Background
+    uniqueID: 630359623
+    locked: 0
+  - name: Ground
+    uniqueID: 2926157155
+    locked: 0
+  - name: Entities
+    uniqueID: 3468257869
+    locked: 0
+  - name: Foreground
+    uniqueID: 2010011689
+    locked: 0
   m_RenderingLayers:
   - Default

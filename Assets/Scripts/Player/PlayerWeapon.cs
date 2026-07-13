@@ -4,12 +4,19 @@ using Unity.Netcode;
 
 public class PlayerWeapon : NetworkBehaviour
 {
-    [SerializeField] private GameObject defaultWeaponPrefab;
+    [SerializeField] private GameObject[] weaponPrefabs;
     [SerializeField] private Transform weaponHolder;
 
     private GameObject currentWeapon;
     private FireArm fireArm;
+
     public GameObject CurrentWeapon => currentWeapon;
+
+    private NetworkVariable<int> currentWeaponId = new NetworkVariable<int>(
+        0,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+    );
 
     private NetworkVariable<float> weaponAngle = new NetworkVariable<float>(
         0f,
@@ -26,17 +33,37 @@ public class PlayerWeapon : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
-        EquipWeapon(defaultWeaponPrefab);  
+        currentWeaponId.OnValueChanged += OnWeaponChanged;
+
+        if (IsServer)
+            currentWeaponId.Value = 0;
+
+        EquipWeapon(weaponPrefabs[currentWeaponId.Value]);
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        currentWeaponId.OnValueChanged -= OnWeaponChanged;
+    }
+
+    private void OnWeaponChanged(int previous, int current)
+    {
+        EquipWeapon(weaponPrefabs[current]);
     }
 
     private void Update()
     {
-        if (currentWeapon == null) return;
+        if (currentWeapon == null)
+            return;
 
         if (IsOwner)
         {
             Vector2 mouseDirection = movement.GetMouseDirection();
-            float rotation = Mathf.Atan2(mouseDirection.y, mouseDirection.x) * Mathf.Rad2Deg;
+
+            float rotation = Mathf.Atan2(
+                mouseDirection.y,
+                mouseDirection.x
+            ) * Mathf.Rad2Deg;
 
             weaponAngle.Value = rotation;
         }
@@ -44,6 +71,7 @@ public class PlayerWeapon : NetworkBehaviour
         currentWeapon.transform.rotation = Quaternion.Euler(0f, 0f, weaponAngle.Value);
 
         bool isLookingLeft = weaponAngle.Value > 90f || weaponAngle.Value < -90f;
+
         currentWeapon.transform.localScale = new Vector3(
             isLookingLeft ? -1f : 1f,
             isLookingLeft ? -1f : 1f,
@@ -53,7 +81,7 @@ public class PlayerWeapon : NetworkBehaviour
 
     public void OnShoot(InputAction.CallbackContext context)
     {
-        if (!IsOwner || fireArm == null) 
+        if (!IsOwner || fireArm == null)
             return;
 
         if (context.performed)
@@ -63,24 +91,52 @@ public class PlayerWeapon : NetworkBehaviour
             fireArm.EndShooting();
     }
 
+    public void OnReload(InputAction.CallbackContext context)
+    {
+        if (!IsOwner || fireArm == null)
+            return;
+
+        if (context.performed)
+            fireArm.Reload();
+    }
+
     [ServerRpc]
     public void ShootServerRpc(Vector3 position, Quaternion rotation)
     {
         if (fireArm == null)
             return;
 
-        GameObject bullet = Instantiate(fireArm.BulletPrefab, position, rotation);
+        GameObject bullet = Instantiate(
+            fireArm.BulletPrefab,
+            position,
+            rotation
+        );
 
         bullet.GetComponent<Bullet>().SetOwner(OwnerClientId);
+
         bullet.GetComponent<NetworkObject>().Spawn();
     }
 
-    private void EquipWeapon(GameObject weaponPrefab)
+    public void ChangeWeapon(int weaponId)
+    {
+        if (!IsServer)
+            return;
+
+        if (weaponId < 0 || weaponId >= weaponPrefabs.Length)
+            return;
+
+        currentWeaponId.Value = weaponId;
+    }
+
+    public void EquipWeapon(GameObject weaponPrefab)
     {
         if (currentWeapon != null)
             Destroy(currentWeapon);
 
-        currentWeapon = Instantiate(weaponPrefab, weaponHolder);
+        currentWeapon = Instantiate(
+            weaponPrefab,
+            weaponHolder
+        );
 
         currentWeapon.transform.localPosition = Vector3.zero;
         currentWeapon.transform.localRotation = Quaternion.identity;

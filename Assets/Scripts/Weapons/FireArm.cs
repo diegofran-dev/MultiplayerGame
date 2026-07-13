@@ -12,15 +12,25 @@ public class FireArm : MonoBehaviour
     [SerializeField] private bool isAutomatic = false;
     [SerializeField] private float fireRate = 0.5f;
 
+    [SerializeField] private int magazineSize = 12;
+    [SerializeField] private int currentMagazine = 12;
+    [SerializeField] private float reloadTime = 2f;
+
     [SerializeField] private AudioClip fireSound;
+    [SerializeField] private AudioClip reloadSound;
 
     public GameObject BulletPrefab => bulletPrefab;
     public Vector3 Offset => offset;
 
+    public int MagazineSize => magazineSize;
+    public int CurrentMagazine => currentMagazine;
+
+    private bool isReloading;
     private float nextFireTime = 0f;
     private Coroutine shootingCoroutine;
 
     private PlayerWeapon ownerWeapon;
+    private PlayerInventory ownerInventory;
     private AudioSource audioSource;
 
     private void Awake()
@@ -31,6 +41,60 @@ public class FireArm : MonoBehaviour
     public void Initialize(PlayerWeapon weapon)
     {
         ownerWeapon = weapon;
+        ownerInventory = weapon.GetComponent<PlayerInventory>();
+    }
+
+    private void Shoot()
+    {
+        if (bulletPrefab == null || firePoint == null)
+            return;
+        
+        if (currentMagazine <= 0)
+            return;
+
+        if (isReloading)
+            return;
+
+        currentMagazine--;
+
+        ownerWeapon.ShootServerRpc(firePoint.position, firePoint.rotation);
+
+        if (muzzleFlashPrefab != null)
+            Instantiate(muzzleFlashPrefab, firePoint.position, firePoint.rotation, firePoint);
+
+        if (fireSound != null)
+            audioSource.PlayOneShot(fireSound);
+    }
+
+    public void Reload()
+    {
+        if(isReloading)
+            return;
+
+        if(ownerInventory == null)
+            return;
+
+        if(currentMagazine >= magazineSize)
+            return;
+
+        StartCoroutine(ReloadRoutine());
+    }
+
+    IEnumerator ReloadRoutine()
+    {
+        isReloading = true;
+
+        int bulletsNeeded = magazineSize - currentMagazine;
+        int bulletsLoaded = ownerInventory.RemoveAmmo(bulletsNeeded);
+
+        if(bulletsLoaded > 0)
+            audioSource.PlayOneShot(reloadSound);
+
+        yield return new WaitForSeconds(reloadTime);
+
+        currentMagazine += bulletsLoaded;
+
+        isReloading = false;
     }
 
     public void StartShooting()
@@ -44,20 +108,6 @@ public class FireArm : MonoBehaviour
 
         if(isAutomatic && shootingCoroutine == null)
             shootingCoroutine = StartCoroutine(ShootContinuously());
-    }
-
-    private void Shoot()
-    {
-        if (bulletPrefab == null || firePoint == null)
-            return;
-
-        ownerWeapon.ShootServerRpc(firePoint.position, firePoint.rotation);
-
-        if (muzzleFlashPrefab != null)
-            Instantiate(muzzleFlashPrefab, firePoint.position, firePoint.rotation, firePoint);
-
-        if (fireSound != null)
-            audioSource.PlayOneShot(fireSound);
     }
 
     IEnumerator ShootContinuously()
