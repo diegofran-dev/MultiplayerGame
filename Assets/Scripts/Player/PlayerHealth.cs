@@ -12,6 +12,9 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
         NetworkVariableWritePermission.Server
     );
 
+    public int MaxHealth => maxHealth;
+    public int CurrentHealth => currentHealth.Value;
+
     private PlayerInput playerInput;
 
     private PlayerMovement movement;
@@ -53,8 +56,6 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
         int updatedHealth = Mathf.Clamp(currentHealth.Value - damage, 0, maxHealth);
         currentHealth.Value = updatedHealth;
 
-        Debug.Log(updatedHealth);
-
         ApplyKnockbackClientRpc(knockbackDirection, knockbackForce);
     }
 
@@ -70,11 +71,8 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
         if (!IsServer)
             return;
 
-        currentHealth.Value = Mathf.Clamp(
-            currentHealth.Value + amount,
-            0,
-            maxHealth
-        );
+        int updatedHealth = Mathf.Clamp(currentHealth.Value + amount, 0, maxHealth);
+        currentHealth.Value = updatedHealth;
     }
 
     private void Die()

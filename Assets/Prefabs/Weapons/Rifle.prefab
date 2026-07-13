@@ -235,6 +235,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47d0b4c7ce70ac04a91b5f250212b471, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FireWeapon
+  weaponName: Rifle
   offset: {x: -0.15, y: -0.2, z: 0}
   firePoint: {fileID: 8724607265324608735}
   bulletPrefab: {fileID: 8385789655132082183, guid: a1e09231eec74a042ba96a291259d1fe, type: 3}

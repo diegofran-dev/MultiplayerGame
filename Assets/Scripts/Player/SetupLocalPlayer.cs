@@ -7,10 +7,10 @@ public class SetupLocalPlayer : NetworkBehaviour
     public override void OnNetworkSpawn()
     {
         if (IsOwner)
-            StartCoroutine(SetupCamera());
+            StartCoroutine(SetupLocalComponents());
     }
 
-    private IEnumerator SetupCamera()
+    private IEnumerator SetupLocalComponents()
     {
         CameraFollow cam = null;
 
@@ -22,5 +22,10 @@ public class SetupLocalPlayer : NetworkBehaviour
 
         cam.target = transform;
         cam.SnapToTarget();
+
+        while (HUDManager.Instance == null)
+            yield return null;
+
+        HUDManager.Instance.SetTarget(transform);
     }
 }

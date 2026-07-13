@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class FireArm : MonoBehaviour
 {
+    [SerializeField] private string weaponName = "Pistola";
     [SerializeField] private Vector3 offset = Vector3.zero;
     [SerializeField] private Transform firePoint;
 
@@ -18,6 +19,8 @@ public class FireArm : MonoBehaviour
 
     [SerializeField] private AudioClip fireSound;
     [SerializeField] private AudioClip reloadSound;
+
+    public string WeaponName => weaponName;
 
     public GameObject BulletPrefab => bulletPrefab;
     public Vector3 Offset => offset;

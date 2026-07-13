@@ -10,6 +10,8 @@ public class PlayerWeapon : NetworkBehaviour
     private GameObject currentWeapon;
     private FireArm fireArm;
 
+    public FireArm FireArm => fireArm;
+
     public GameObject CurrentWeapon => currentWeapon;
 
     private NetworkVariable<int> currentWeaponId = new NetworkVariable<int>(
