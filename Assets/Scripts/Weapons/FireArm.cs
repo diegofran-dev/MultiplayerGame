@@ -80,6 +80,7 @@ public class FireArm : MonoBehaviour
         if(currentMagazine >= magazineSize)
             return;
 
+        Debug.Log(1);
         StartCoroutine(ReloadRoutine());
     }
 

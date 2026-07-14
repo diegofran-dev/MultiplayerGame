@@ -8,7 +8,7 @@ public class PlayerInventory : NetworkBehaviour
     private NetworkVariable<int> currentAmmo = new NetworkVariable<int>(
         30, 
         NetworkVariableReadPermission.Everyone, 
-        NetworkVariableWritePermission.Server
+        NetworkVariableWritePermission.Owner
     );
 
     public int MaxAmmo => maxAmmo;
@@ -16,9 +16,6 @@ public class PlayerInventory : NetworkBehaviour
 
     public int RemoveAmmo(int amount)
     {
-        if (!IsServer)
-            return 0;
-
         int ammoTaken = Mathf.Min(amount, currentAmmo.Value);
         currentAmmo.Value  -= ammoTaken;
 
@@ -27,9 +24,6 @@ public class PlayerInventory : NetworkBehaviour
 
     public void AddAmmo(int amount)
     {
-        if (!IsServer)
-            return;
-
         currentAmmo.Value = Mathf.Clamp(currentAmmo.Value  + amount, 0, maxAmmo);
     }
 }
