@@ -115,8 +115,16 @@ public class PlayerWeapon : NetworkBehaviour
         );
 
         bullet.GetComponent<Bullet>().SetOwner(OwnerClientId);
-
         bullet.GetComponent<NetworkObject>().Spawn();
+
+        ShootEffectsClientRpc();
+    }
+
+    [ClientRpc]
+    private void ShootEffectsClientRpc()
+    {
+        if(fireArm != null)
+            fireArm.PlayShootEffects();
     }
 
     public void ChangeWeapon(int weaponId)

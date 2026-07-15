@@ -62,14 +62,17 @@ public class FireArm : MonoBehaviour
 
         ownerWeapon.ShootServerRpc(firePoint.position, firePoint.rotation);
 
+        if (currentMagazine <= 0)
+            Reload();
+    }
+
+    public void PlayShootEffects()
+    {
         if (muzzleFlashPrefab != null)
             Instantiate(muzzleFlashPrefab, firePoint.position, firePoint.rotation, firePoint);
 
         if (fireSound != null)
             audioSource.PlayOneShot(fireSound);
-
-        if (currentMagazine <= 0)
-            Reload();
     }
 
     public void Reload()
