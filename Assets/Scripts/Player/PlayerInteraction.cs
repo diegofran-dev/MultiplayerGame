@@ -8,7 +8,13 @@ public class PlayerInteraction : NetworkBehaviour
     [Header("Interaction Settings")]
     [SerializeField] private float interactionRange = 1f;
     [SerializeField] private LayerMask interactableLayer;
-    [SerializeField] private TextMeshProUGUI uiTextPrompt;
+    private TextMeshProUGUI uiTextPrompt;
+
+    public TextMeshProUGUI UITextPrompt 
+    { 
+        get => uiTextPrompt;
+        set => uiTextPrompt = value; 
+    }
 
     private IInteractable currentInteractable;
 

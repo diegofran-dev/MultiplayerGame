@@ -148,7 +148,7 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 3
-  MaxDistance: 10
+  MaxDistance: 7
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0
@@ -235,12 +235,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47d0b4c7ce70ac04a91b5f250212b471, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FireWeapon
+  weaponName: Pistola
   offset: {x: -0.2, y: -0.2, z: 0}
   firePoint: {fileID: 8724607265324608735}
   bulletPrefab: {fileID: 8385789655132082183, guid: cbf2663776022e6429aaf2f5f0fc0bd3, type: 3}
   muzzleFlashPrefab: {fileID: 9131489884623008903, guid: b4ea4f35a9a538646ada5523f36ce041, type: 3}
   isAutomatic: 0
-  fireRate: 0.4
+  fireRate: 0.5
   magazineSize: 12
   currentMagazine: 12
   reloadTime: 1.5

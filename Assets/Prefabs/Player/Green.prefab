@@ -122,6 +122,7 @@ GameObject:
   - component: {fileID: 6347583002766287880}
   - component: {fileID: 8645110986350190480}
   - component: {fileID: 6925998191043857735}
+  - component: {fileID: 2287952842276519557}
   - component: {fileID: 640681500698889246}
   - component: {fileID: -8312725968185859374}
   - component: {fileID: 5276847353223607134}
@@ -149,12 +150,12 @@ Transform:
   m_GameObject: {fileID: 7898719288706782504}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.762698, y: -2.1443048, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 9161303631077574377}
   - {fileID: 6453020032998769924}
+  - {fileID: 9161303631077574377}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &7315977506386564810
@@ -311,6 +312,103 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.625, y: 1}
   m_EdgeRadius: 0
+--- !u!82 &2287952842276519557
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7898719288706782504}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 2
+  MaxDistance: 5
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!114 &640681500698889246
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -573,7 +671,6 @@ MonoBehaviour:
   interactableLayer:
     serializedVersion: 2
     m_Bits: 1
-  uiTextPrompt: {fileID: 0}
 --- !u!114 &2820515234675369380
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -586,8 +683,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 54314aa1a5d75b5439f618dd835ff52b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
+  ShowTopMostFoldoutHeaderGroup: 1
   maxAmmo: 200
-  currentAmmo: 30
 --- !u!114 &8755346730769485562
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -603,7 +700,12 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   weaponPrefabs:
   - {fileID: 9183557656159369589, guid: 8da60fba288eab5438e44b843dea8ebf, type: 3}
+  - {fileID: 8519721449320689678, guid: 9a851eb0befe8074296c6aac8241ee29, type: 3}
+  - {fileID: 2194841495266721651, guid: e7f67e87e2bcef145935b7da323efc4a, type: 3}
+  - {fileID: 4547168853970063851, guid: d14788294995cb64bae5b457e6d6e7bb, type: 3}
   - {fileID: 9183557656159369589, guid: 67e26da8359c1cf4681b756176cc419a, type: 3}
+  - {fileID: 9124631190941864294, guid: 4b2c7934cd82e9548940399d1a36d5e8, type: 3}
+  - {fileID: 4034850509112856126, guid: c2c6aa9e3ebd80f4d8805a832d01d8d5, type: 3}
   - {fileID: 9183557656159369589, guid: 347f697e1cfd1d9479d8564a95711d48, type: 3}
   weaponHolder: {fileID: 9161303631077574377}
 --- !u!114 &4078383281629567822

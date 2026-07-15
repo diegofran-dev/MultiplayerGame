@@ -5,7 +5,7 @@ public class WeaponPickup : Pickup
     [SerializeField] private int weaponId;
     [SerializeField] private Vector2 textOffset = new Vector2(0, 1f);
 
-    public override string InteractionMessage => "[E] Recoger arma";
+    protected override string DefaultInteractionMessage => "[E] Equipar arma";
 
     public override Vector2 TextOffset => textOffset;
 
@@ -18,6 +18,7 @@ public class WeaponPickup : Pickup
 
         weapon.ChangeWeapon(weaponId);
 
+        PlayPickupSound(player);
         DestroyPickup();
     }
 }

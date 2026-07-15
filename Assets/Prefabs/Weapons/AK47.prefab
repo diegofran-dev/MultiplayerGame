@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 6809374484533645148}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.9, y: 0.075, z: 0}
+  m_LocalPosition: {x: 0.89, y: 0.075, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -148,7 +148,7 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 3
-  MaxDistance: 10
+  MaxDistance: 7
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0
@@ -238,10 +238,10 @@ MonoBehaviour:
   weaponName: AK47
   offset: {x: -0.15, y: -0.2, z: 0}
   firePoint: {fileID: 8724607265324608735}
-  bulletPrefab: {fileID: 8385789655132082183, guid: cbf2663776022e6429aaf2f5f0fc0bd3, type: 3}
+  bulletPrefab: {fileID: 8385789655132082183, guid: 12270adc31fb5f8419b16b5f4a252661, type: 3}
   muzzleFlashPrefab: {fileID: 9131489884623008903, guid: b4ea4f35a9a538646ada5523f36ce041, type: 3}
   isAutomatic: 1
-  fireRate: 0.2
+  fireRate: 0.3
   magazineSize: 40
   currentMagazine: 40
   reloadTime: 1.5

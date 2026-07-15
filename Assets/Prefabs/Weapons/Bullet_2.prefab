@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8741034521206179717}
   - component: {fileID: 3677077107032686442}
-  - component: {fileID: 3802014464275505486}
+  - component: {fileID: 8988280547987938450}
   - component: {fileID: 5492025311777821508}
   - component: {fileID: 8878960379394432696}
   - component: {fileID: 1211281420504894435}
@@ -85,7 +85,7 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -6075376633381222380, guid: e6843ebccdc488a408b815bf2d83de07, type: 3}
+  m_Sprite: {fileID: -3334361568786499860, guid: e6843ebccdc488a408b815bf2d83de07, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -95,7 +95,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &3802014464275505486
+--- !u!61 &8988280547987938450
 BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -133,13 +133,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.34375, y: 0.265625}
+    oldSize: {x: 0.65625, y: 0.421875}
     newSize: {x: 0.34375, y: 0.265625}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.34375, y: 0.265625}
+  m_Size: {x: 0.65625, y: 0.421875}
   m_EdgeRadius: 0
 --- !u!50 &5492025311777821508
 Rigidbody2D:
@@ -180,7 +180,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2706491636
+  GlobalObjectIdHash: 3832652075
   InScenePlacedSourceGlobalObjectIdHash: 0
   DeferredDespawnTick: 0
   Ownership: 1
@@ -207,7 +207,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
   ShowTopMostFoldoutHeaderGroup: 1
-  speed: 40
-  lifetime: 2
-  damage: 100
-  knockbackForce: 10
+  speed: 20
+  lifetime: 0.75
+  damage: 7
+  knockbackForce: 5

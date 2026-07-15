@@ -67,6 +67,9 @@ public class FireArm : MonoBehaviour
 
         if (fireSound != null)
             audioSource.PlayOneShot(fireSound);
+
+        if (currentMagazine <= 0)
+            Reload();
     }
 
     public void Reload()
@@ -80,7 +83,6 @@ public class FireArm : MonoBehaviour
         if(currentMagazine >= magazineSize)
             return;
 
-        Debug.Log(1);
         StartCoroutine(ReloadRoutine());
     }
 

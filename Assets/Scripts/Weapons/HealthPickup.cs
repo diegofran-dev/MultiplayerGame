@@ -5,7 +5,8 @@ public class HealthPickup : Pickup
     [SerializeField] private int healAmount = 25;
     [SerializeField] private Vector2 textOffset = new Vector2(0, 1f);
 
-    public override string InteractionMessage => "[E] Recoger botiquín";
+    protected override string DefaultInteractionMessage => "[E] Curarse";
+
     public override Vector2 TextOffset => textOffset;
 
     public override void Interact(GameObject player)
@@ -17,6 +18,7 @@ public class HealthPickup : Pickup
 
         health.Heal(healAmount);
 
+        PlayPickupSound(player);
         DestroyPickup();
     }
 }

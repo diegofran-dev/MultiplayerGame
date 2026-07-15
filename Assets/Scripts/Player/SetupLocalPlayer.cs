@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -12,6 +13,7 @@ public class SetupLocalPlayer : NetworkBehaviour
 
     private IEnumerator SetupLocalComponents()
     {
+        // Setear la camara
         CameraFollow cam = null;
 
         while (cam == null)
@@ -23,9 +25,20 @@ public class SetupLocalPlayer : NetworkBehaviour
         cam.target = transform;
         cam.SnapToTarget();
 
+        // Setear el HUD
         while (HUDManager.Instance == null)
             yield return null;
 
         HUDManager.Instance.SetTarget(transform);
+
+        //Setear el texto de interacción
+        TextMeshMarker uiTextPrompt = null;
+        while (uiTextPrompt == null)
+        {
+            uiTextPrompt = FindFirstObjectByType<TextMeshMarker>();
+            yield return null;
+        }
+
+        GetComponent<PlayerInteraction>().UITextPrompt = uiTextPrompt.GetComponent<TextMeshProUGUI>();
     }
 }
