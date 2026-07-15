@@ -1,43 +1,43 @@
 using Unity.Netcode;
+using Unity.Netcode.Components;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class SpawnManager : MonoBehaviour
 {
     [SerializeField] private Transform[] spawnPoints;
 
-    private int nextSpawnIndex = 0;
+    private int nextSpawnIndex;
 
     private void Start()
     {
         if (!NetworkManager.Singleton.IsServer)
             return;
 
-        SpawnPlayers();
-    }
-
-    private void SpawnPlayers()
-    {
         foreach (var client in NetworkManager.Singleton.ConnectedClientsList)
         {
-            NetworkObject player = client.PlayerObject;
-
-            if (player == null)
-                continue;
-
-            player.transform.position = GetSpawnPosition();
+            SpawnPlayer(client.ClientId);
         }
+
+        NetworkManager.Singleton.OnClientConnectedCallback += SpawnPlayer;
     }
 
-    private Vector3 GetSpawnPosition()
+    private void OnDestroy()
     {
-        Vector3 position = spawnPoints[nextSpawnIndex].position;
+        if (NetworkManager.Singleton != null)
+            NetworkManager.Singleton.OnClientConnectedCallback -= SpawnPlayer;
+    }
 
-        nextSpawnIndex++;
+    private void SpawnPlayer(ulong clientId)
+    {
+        if (!NetworkManager.Singleton.IsServer)
+            return;
 
-        if (nextSpawnIndex >= spawnPoints.Length)
-            nextSpawnIndex = 0;
+        NetworkObject player = NetworkManager.Singleton.ConnectedClients[clientId].PlayerObject;
 
-        return position;
+        if (player == null)
+            return;
+
+        player.GetComponent<PlayerMovement>().SpawnTeleportClientRpc(spawnPoints[nextSpawnIndex].position);
+        nextSpawnIndex = (nextSpawnIndex + 1) % spawnPoints.Length;
     }
 }

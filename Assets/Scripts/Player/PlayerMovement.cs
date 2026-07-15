@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Unity.Netcode;
+using Unity.Netcode.Components;
 
 public class PlayerMovement : NetworkBehaviour
 {
@@ -123,5 +124,14 @@ public class PlayerMovement : NetworkBehaviour
 
         rb.linearVelocity = Vector2.zero;
         isKnockbackActive = false;
+    }
+
+    [ClientRpc]
+    public void SpawnTeleportClientRpc(Vector3 position)
+    {
+        if (!IsOwner)
+            return;
+
+        transform.position = position;
     }
 }
