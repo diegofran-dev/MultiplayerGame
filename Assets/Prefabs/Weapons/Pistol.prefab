@@ -242,8 +242,8 @@ MonoBehaviour:
   muzzleFlashPrefab: {fileID: 9131489884623008903, guid: b4ea4f35a9a538646ada5523f36ce041, type: 3}
   isAutomatic: 0
   fireRate: 0.5
-  magazineSize: 12
-  currentMagazine: 12
+  magazineSize: 14
+  currentMagazine: 14
   reloadTime: 1.5
   fireSound: {fileID: 8300000, guid: e510a508b1c20c643a9e1620aad3a0b7, type: 3}
   reloadSound: {fileID: 8300000, guid: 5607c20b1cdbe4244b4044d9570cbf10, type: 3}

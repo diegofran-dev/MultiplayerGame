@@ -8,6 +8,7 @@ public class PlayerAnimation : MonoBehaviour
     // Hashes numéricos para optimizar el acceso a parámetros del Animator
     private static readonly int IsMovingHash = Animator.StringToHash("IsMoving");
     private static readonly int DeathTriggerHash = Animator.StringToHash("Death");
+    private static readonly int ResurrectTriggerHash = Animator.StringToHash("Resurrect");
 
     private Animator animator;
     private PlayerMovement movement;
@@ -26,5 +27,10 @@ public class PlayerAnimation : MonoBehaviour
     public void PlayDeath()
     {
         animator.SetTrigger(DeathTriggerHash);
+    }
+
+    public void PlayResurrect()
+    {
+        animator.SetTrigger(ResurrectTriggerHash);
     }
 }

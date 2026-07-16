@@ -208,6 +208,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
   ShowTopMostFoldoutHeaderGroup: 1
   speed: 20
-  lifetime: 0.5
+  lifetime: 0.3
   damage: 5
   knockbackForce: 3

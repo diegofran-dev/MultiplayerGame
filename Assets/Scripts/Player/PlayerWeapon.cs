@@ -165,4 +165,10 @@ public class PlayerWeapon : NetworkBehaviour
         if (currentWeapon != null)
             currentWeapon.SetActive(false);
     }
+
+    public void EnableWeapon()
+    {
+        if (currentWeapon != null)
+            currentWeapon.SetActive(true);
+    }
 }

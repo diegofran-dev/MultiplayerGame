@@ -12,8 +12,15 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
         NetworkVariableWritePermission.Server
     );
 
+    private NetworkVariable<bool> isDead = new NetworkVariable<bool>(
+        false, 
+        NetworkVariableReadPermission.Everyone, 
+        NetworkVariableWritePermission.Server
+    );
+
     public int MaxHealth => maxHealth;
     public int CurrentHealth => currentHealth.Value;
+    public bool IsDead => isDead.Value;
 
     private PlayerInput playerInput;
 
@@ -45,13 +52,13 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
 
     private void OnHealthChanged(int previousValue, int newValue)
     {
-        if (newValue <= 0)
+        if (newValue <= 0 && !isDead.Value)
             Die();
     }
 
     public void TakeDamage(int damage, Vector2 knockbackDirection, float knockbackForce)
     {
-        if (!IsServer) return;
+        if (!IsServer && !isDead.Value) return;
 
         int updatedHealth = Mathf.Clamp(currentHealth.Value - damage, 0, maxHealth);
         currentHealth.Value = updatedHealth;
@@ -77,6 +84,7 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
 
     private void Die()
     {
+        isDead.Value = true;
         movement.enabled = false;
 
         if(playerInput != null)
@@ -86,5 +94,24 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
         weapon.enabled = false;
 
         animation.PlayDeath();
+        
+        Invoke(nameof(ResurrectClientRpc), 10f);
+    }
+
+    [ClientRpc]
+    private void ResurrectClientRpc()
+    {
+        animation.PlayResurrect();
+        currentHealth.Value = maxHealth;
+
+        movement.enabled = true;
+
+        if(playerInput != null)
+            playerInput.enabled = true;
+
+        weapon.EnableWeapon();
+        weapon.enabled = true;
+
+        isDead.Value = false;
     }
 }
