@@ -8,6 +8,16 @@ public class SpawnManager : MonoBehaviour
 
     private int nextSpawnIndex;
 
+    public static SpawnManager Instance {get; private set;}
+
+    private void Awake()
+    {
+        if(Instance != null && Instance != this)
+            Destroy(gameObject);
+        else
+            Instance = this;
+    } 
+
     private void Start()
     {
         if (!NetworkManager.Singleton.IsServer)
@@ -39,5 +49,11 @@ public class SpawnManager : MonoBehaviour
 
         player.GetComponent<PlayerMovement>().SpawnTeleportClientRpc(spawnPoints[nextSpawnIndex].position);
         nextSpawnIndex = (nextSpawnIndex + 1) % spawnPoints.Length;
+    }
+
+    public Vector3 GetRandomRespawnPoint()
+    {
+        int randomIndex = Random.Range(0, spawnPoints.Length);
+        return spawnPoints[randomIndex].position;
     }
 }

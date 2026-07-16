@@ -1,3 +1,4 @@
+using System.Collections;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -5,6 +6,9 @@ using UnityEngine.InputSystem;
 public class PlayerHealth : NetworkBehaviour, IDamageable
 {
     [SerializeField] private int maxHealth = 100;
+
+    [SerializeField] private AudioClip hurtSound;
+    [SerializeField] private AudioClip deadSound;
 
     private NetworkVariable<int> currentHealth = new NetworkVariable<int>(
         100, 
@@ -23,6 +27,8 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
     public bool IsDead => isDead.Value;
 
     private PlayerInput playerInput;
+    private SpriteRenderer sr;
+    private AudioSource audioSource;
 
     private PlayerMovement movement;
     private PlayerWeapon weapon;
@@ -31,6 +37,8 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
     private void Awake()
     {
         playerInput = GetComponent<PlayerInput>();
+        sr = GetComponent<SpriteRenderer>();
+        audioSource = GetComponent<AudioSource>();
         
         movement = GetComponent<PlayerMovement>();
         weapon = GetComponent<PlayerWeapon>();
@@ -64,6 +72,7 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
         currentHealth.Value = updatedHealth;
 
         ApplyKnockbackClientRpc(knockbackDirection, knockbackForce);
+        PlayDamageEffectsClientRpc();
     }
 
     [ClientRpc]
@@ -71,6 +80,20 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
     {
         if (IsOwner)
             movement.ApplyKnockback(direction, force);
+    }
+
+    [ClientRpc]
+    private void PlayDamageEffectsClientRpc()
+    {
+        StartCoroutine(PlayDamageEffects());
+    }
+    
+    IEnumerator PlayDamageEffects()
+    {
+        audioSource.PlayOneShot(hurtSound);
+        sr.color = Color.red;
+        yield return new WaitForSeconds(0.1f);
+        sr.color = Color.white;
     }
 
     public void Heal(int amount)
@@ -84,6 +107,7 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
 
     private void Die()
     {
+        audioSource.PlayOneShot(deadSound);
         isDead.Value = true;
         movement.enabled = false;
 
@@ -113,5 +137,7 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
         weapon.enabled = true;
 
         isDead.Value = false;
+
+        movement.SpawnTeleportClientRpc(SpawnManager.Instance.GetRandomRespawnPoint());
     }
 }

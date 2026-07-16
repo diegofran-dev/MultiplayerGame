@@ -722,6 +722,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   ShowTopMostFoldoutHeaderGroup: 1
   maxHealth: 100
+  hurtSound: {fileID: 8300000, guid: d5008f9071354294faf40c0de1632ec0, type: 3}
+  deadSound: {fileID: 8300000, guid: c6bc95c02ac77af4f9d0fb5a22aad137, type: 3}
 --- !u!114 &8644356401511870210
 MonoBehaviour:
   m_ObjectHideFlags: 0
