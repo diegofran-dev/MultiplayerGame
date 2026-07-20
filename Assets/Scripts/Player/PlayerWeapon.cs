@@ -71,15 +71,6 @@ public class PlayerWeapon : NetworkBehaviour
             ) * Mathf.Rad2Deg;
 
             weaponAngle.Value = rotation;
-
-            #if UNITY_ANDROID || UNITY_IOS
-
-                    if (movement.LookInput.sqrMagnitude > shootDeadZone * shootDeadZone)
-                        fireArm.StartShooting();
-                    else
-                        fireArm.EndShooting();
-
-            #endif
         }
 
         currentWeapon.transform.rotation = Quaternion.Euler(0f, 0f, weaponAngle.Value);
@@ -91,6 +82,17 @@ public class PlayerWeapon : NetworkBehaviour
             isLookingLeft ? -1f : 1f,
             1f
         );
+
+        #if UNITY_ANDROID || UNITY_IOS
+
+            if(!IsOwner) return;
+
+            if (movement.LookInput.sqrMagnitude > shootDeadZone * shootDeadZone)
+                fireArm.StartShooting();
+            else
+                fireArm.EndShooting();
+
+        #endif
     }
 
     public void OnShoot(InputAction.CallbackContext context)

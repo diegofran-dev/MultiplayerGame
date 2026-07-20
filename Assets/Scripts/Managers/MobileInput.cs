@@ -7,6 +7,7 @@ public class MobileInput : MonoBehaviour
 
     private PlayerMovement player;
     private PlayerInteraction interaction;
+    private FireArm fireArm;
 
     private void Update()
     {
@@ -31,11 +32,18 @@ public class MobileInput : MonoBehaviour
     {
         player = playerMovement;
         interaction = playerMovement.GetComponent<PlayerInteraction>();
+        fireArm = playerMovement.GetComponent<PlayerWeapon>().FireArm;
     }
 
     public void Interact()
     {
         if (interaction != null)
             interaction.MobileInteract();
+    }
+
+    public void Reload()
+    {
+        if (fireArm != null)
+            fireArm.Reload();
     }
 }
