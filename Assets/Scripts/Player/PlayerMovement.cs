@@ -10,8 +10,13 @@ public class PlayerMovement : NetworkBehaviour
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float acceleration = 10f;
 
+    [SerializeField] private float aimDeadZone = 0.2f;
+
     private Vector2 moveInput;
+    private Vector2 lookInput;
+
     public Vector2 MoveInput => moveInput;
+    public Vector2 LookInput => lookInput;
     public bool IsMoving => isMoving;
     public bool NetworkIsMoving => networkIsMoving.Value;
 
@@ -56,19 +61,28 @@ public class PlayerMovement : NetworkBehaviour
         transform.localScale = scale;
     }
 
-    public Vector2 GetMouseDirection()
+    public Vector2 GetAimDirection()
     {
         if (!IsOwner) return Vector2.zero;
 
-        if (mainCamera == null)
-        {
-            mainCamera = Camera.main;
-            if (mainCamera == null) return Vector2.zero;
-        }
+        #if UNITY_ANDROID || UNITY_IOS
+            if(lookInput.sqrMagnitude > aimDeadZone * aimDeadZone)
+                return lookInput.normalized;
 
-        Vector2 mouseScreenPosition = Mouse.current.position.ReadValue();
-        Vector3 mouseWorldPosition = mainCamera.ScreenToWorldPoint(mouseScreenPosition);
-        return ((Vector2)mouseWorldPosition - (Vector2)transform.position).normalized;
+            return Vector2.zero;
+        
+        #else
+            if (mainCamera == null)
+            {
+                mainCamera = Camera.main;
+                if (mainCamera == null) return Vector2.zero;
+            }
+
+            Vector2 mouseScreenPosition = Mouse.current.position.ReadValue();
+            Vector3 mouseWorldPosition = mainCamera.ScreenToWorldPoint(mouseScreenPosition);
+            return ((Vector2)mouseWorldPosition - (Vector2)transform.position).normalized;
+
+        #endif
     }
 
 
@@ -77,6 +91,22 @@ public class PlayerMovement : NetworkBehaviour
     {
         if (!IsOwner) return;
         moveInput = Vector2.ClampMagnitude(context.ReadValue<Vector2>(), 1f);
+    }
+
+    public void SetMoveInput(Vector2 input)
+    {
+        if (!IsOwner)
+            return;
+
+        moveInput = Vector2.ClampMagnitude(input, 1f);
+    }
+
+    public void SetLookInput(Vector2 input)
+    {
+        if (!IsOwner)
+            return;
+
+        lookInput = Vector2.ClampMagnitude(input, 1f);
     }
 
     private void FixedUpdate()
@@ -97,11 +127,26 @@ public class PlayerMovement : NetworkBehaviour
         isMoving = moveInput.sqrMagnitude > 0.01f;
         networkIsMoving.Value = isMoving;
         
-        float mouseX = GetMouseDirection().x;
-        if(mouseX < 0.01f && !isFacingLeft.Value)
-            isFacingLeft.Value = true;
-        else if(mouseX > -0.01f && isFacingLeft.Value)
-            isFacingLeft.Value = false;
+        #if UNITY_ANDROID || UNITY_IOS
+            Vector2 direction = GetAimDirection();
+
+            if (direction == Vector2.zero)
+                direction = moveInput;
+
+            if (direction.x < -0.01f && !isFacingLeft.Value)
+                isFacingLeft.Value = true;
+            else if (direction.x > 0.01f && isFacingLeft.Value)
+                isFacingLeft.Value = false;
+
+        #else
+            float mouseX = GetAimDirection().x;
+            
+            if(mouseX < 0.01f && !isFacingLeft.Value)
+                isFacingLeft.Value = true;
+            else if(mouseX > -0.01f && isFacingLeft.Value)
+                isFacingLeft.Value = false;
+
+        #endif
     }
 
     // Aplica una fuerza de empuje externa interrumpiendo el control manual del jugador

@@ -91,6 +91,27 @@ public class PlayerInteraction : NetworkBehaviour
         InteractServerRpc(networkObject.NetworkObjectId);
     }
 
+    public void MobileInteract()
+    {
+        if (!IsOwner)
+            return;
+
+        if (currentInteractable == null)
+            return;
+
+        MonoBehaviour interactable = currentInteractable as MonoBehaviour;
+
+        if (interactable == null)
+            return;
+
+        NetworkObject networkObject = interactable.GetComponent<NetworkObject>();
+
+        if (networkObject == null)
+            return;
+
+        InteractServerRpc(networkObject.NetworkObjectId);
+    }
+
     [ServerRpc]
     private void InteractServerRpc(ulong pickupId, ServerRpcParams rpcParams = default)
     {

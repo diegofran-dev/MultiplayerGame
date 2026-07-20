@@ -25,20 +25,36 @@ public class SetupLocalPlayer : NetworkBehaviour
         cam.target = transform;
         cam.SnapToTarget();
 
+
         // Setear el HUD
         while (HUDManager.Instance == null)
             yield return null;
 
         HUDManager.Instance.SetTarget(transform);
 
-        //Setear el texto de interacción
+
+        // Setear el texto de interacción
         TextMeshMarker uiTextPrompt = null;
+
         while (uiTextPrompt == null)
         {
             uiTextPrompt = FindFirstObjectByType<TextMeshMarker>();
             yield return null;
         }
 
-        GetComponent<PlayerInteraction>().UITextPrompt = uiTextPrompt.GetComponent<TextMeshProUGUI>();
+        GetComponent<PlayerInteraction>().UITextPrompt =
+            uiTextPrompt.GetComponent<TextMeshProUGUI>();
+
+
+        // Setear controles móviles
+        MobileInput mobileInput = null;
+
+        while (mobileInput == null)
+        {
+            mobileInput = FindFirstObjectByType<MobileInput>();
+            yield return null;
+        }
+
+        mobileInput.SetPlayer(GetComponent<PlayerMovement>());
     }
 }

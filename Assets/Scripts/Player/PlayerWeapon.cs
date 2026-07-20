@@ -7,6 +7,9 @@ public class PlayerWeapon : NetworkBehaviour
     [SerializeField] private GameObject[] weaponPrefabs;
     [SerializeField] private Transform weaponHolder;
 
+    [SerializeField] private float shootDeadZone = 0.2f;
+    private bool isAutoShooting;
+
     private GameObject currentWeapon;
     private FireArm fireArm;
 
@@ -60,14 +63,23 @@ public class PlayerWeapon : NetworkBehaviour
 
         if (IsOwner)
         {
-            Vector2 mouseDirection = movement.GetMouseDirection();
+            Vector2 aimDirection  = movement.GetAimDirection();
 
             float rotation = Mathf.Atan2(
-                mouseDirection.y,
-                mouseDirection.x
+                aimDirection .y,
+                aimDirection .x
             ) * Mathf.Rad2Deg;
 
             weaponAngle.Value = rotation;
+
+            #if UNITY_ANDROID || UNITY_IOS
+
+                    if (movement.LookInput.sqrMagnitude > shootDeadZone * shootDeadZone)
+                        fireArm.StartShooting();
+                    else
+                        fireArm.EndShooting();
+
+            #endif
         }
 
         currentWeapon.transform.rotation = Quaternion.Euler(0f, 0f, weaponAngle.Value);
